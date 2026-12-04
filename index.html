@@ -1,0 +1,314 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="HarborMesh Co-Op: Open Agentic Web studio, makerspace, podcast suites, AV gear kits, and cross-site catering federation running 100% in your browser.">
+    <title>HarborMesh Co-Op · Open Agentic Studio &amp; Makerspace Hub</title>
+    <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./script.js"></script>
+    <script type="module" src="./site.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="#top" aria-label="HarborMesh Co-Op Home">
+          <span class="brand-mark" aria-hidden="true">HM</span>
+          <span class="brand-text">HarborMesh <span>Co-Op</span></span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="#spaces">Spaces</a>
+          <a href="#gear">Gear Kits</a>
+          <a href="#booking">Itinerary</a>
+          <a href="#assistant">Agent Desk</a>
+          <a href="#federation">Federation</a>
+        </nav>
+        <div class="header-badges">
+          <span class="badge badge-teal">MVP Profile 0.3</span>
+          <span class="badge badge-amber">100% Client-Side</span>
+        </div>
+      </div>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-heading">
+        <div class="hero-copy">
+          <p class="eyebrow">Pier 14 Wharf Workshop · Open Agentic Web Hub</p>
+          <h1 id="hero-heading">Acoustic studios, prototyping bays &amp; federated micro-events.</h1>
+          <p class="hero-lead">Browse studio availability, filter by capacity or accessibility, build an AV gear kit itinerary, and collaborate with a 3-agent Neuro SAN network running directly in your browser — with BYOK or zero-key guided mode.</p>
+          <p id="hub-demo-note" class="notice-banner">Simulated studio reservation demo — no real payment card is charged and no physical facility booking is transmitted.</p>
+        </div>
+        <aside class="hero-metrics" aria-label="Studio overview">
+          <div class="metric-card">
+            <span class="metric-label">Bookable Spaces</span>
+            <strong class="metric-value">6 Studio Bays</strong>
+            <span class="metric-sub">Podcast, Laser/PCB &amp; Lounge</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Agent Network</span>
+            <strong class="metric-value">3 Agents + Peers</strong>
+            <span class="metric-sub">concierge · planner · federation</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Booking Guardrail</span>
+            <strong class="metric-value">Version + Gate</strong>
+            <span class="metric-sub">Confirm dialog on irreversible write</span>
+          </div>
+          <div class="metric-card">
+            <span class="metric-label">Privacy Boundary</span>
+            <strong class="metric-value">Deny-by-Default</strong>
+            <span class="metric-sub">Keys &amp; emails stay in browser</span>
+          </div>
+        </aside>
+      </section>
+
+      <div class="workspace-grid">
+        <div class="catalog-column">
+          <section id="spaces" class="card-section" aria-labelledby="spaces-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="spaces-heading">Studio Spaces &amp; Prototyping Bays</h2>
+                <p id="hub-hours" class="section-note">Open daily 08:00 to 21:00. Studio sessions book from today up to 60 days ahead.</p>
+              </div>
+              <button id="reset-filters" type="button" class="btn-ghost">Reset filters</button>
+            </div>
+
+            <div class="filter-bar" role="region" aria-label="Filter spaces">
+              <label>
+                <span>Category</span>
+                <select id="filter-category">
+                  <option value="all">All categories</option>
+                  <option value="Podcast & AV">Podcast &amp; AV</option>
+                  <option value="Fabrication & Laser">Fabrication &amp; Laser</option>
+                  <option value="Micro-Event Lounge">Micro-Event Lounge</option>
+                </select>
+              </label>
+              <label>
+                <span>Min. capacity</span>
+                <select id="filter-capacity">
+                  <option value="1">Any group size</option>
+                  <option value="2">2+ people</option>
+                  <option value="4">4+ people</option>
+                  <option value="6">6+ people</option>
+                  <option value="16">16+ people</option>
+                </select>
+              </label>
+              <label>
+                <span>Accessibility &amp; room spec</span>
+                <select id="filter-feature">
+                  <option value="all">All features</option>
+                  <option value="Step-free ADA">Step-free ADA</option>
+                  <option value="Acoustic Isolation">Acoustic Isolation</option>
+                  <option value="ESD & Ventilation">ESD &amp; Ventilation</option>
+                  <option value="Captioning & Loop">Captioning &amp; Loop</option>
+                </select>
+              </label>
+            </div>
+
+            <p id="spaces-summary" class="filter-summary" role="status"></p>
+            <div id="spaces-grid" class="spaces-grid"></div>
+            <noscript>Please enable JavaScript to browse studio availability and run the Open Agentic Web assistant.</noscript>
+          </section>
+
+          <section id="gear" class="card-section" aria-labelledby="gear-heading">
+            <div class="section-head">
+              <div>
+                <h2 id="gear-heading">AV, Recording &amp; Electronics Gear Kits</h2>
+                <p class="section-note">Add flat-fee per-session kits to any studio slot. Same live itinerary state shared by humans and agents.</p>
+              </div>
+            </div>
+            <div id="gear-grid" class="gear-grid"></div>
+          </section>
+        </div>
+
+        <aside id="booking" class="booking-column" aria-labelledby="booking-heading">
+          <div class="itinerary-card">
+            <div class="itinerary-head">
+              <h2 id="booking-heading">Live Booking Itinerary</h2>
+              <span id="itinerary-version" class="version-pill">v0</span>
+            </div>
+            <p id="empty-itinerary" class="empty-note">Your itinerary is empty. Add a studio slot or gear kit from the catalog or ask the agent concierge.</p>
+            <ul id="itinerary-items" class="itinerary-items"></ul>
+            <div class="itinerary-totals">
+              <div class="total-row">
+                <span>Booked Room Capacity</span>
+                <strong id="itinerary-capacity">Gear-only (no room limit)</strong>
+              </div>
+              <div class="total-row total-main">
+                <span>Estimated Total</span>
+                <strong id="itinerary-total">$0.00</strong>
+              </div>
+            </div>
+
+            <form id="booking-form" class="booking-form">
+              <label for="organizer-name">Organizer name <span aria-hidden="true">*</span></label>
+              <input id="organizer-name" name="organizerName" autocomplete="name" required maxlength="80" placeholder="e.g. Maya Chen">
+
+              <label for="organizer-email">Contact email (optional, local only)</label>
+              <input id="organizer-email" name="organizerEmail" type="email" autocomplete="email" maxlength="120" placeholder="maya@studio.example">
+
+              <div class="form-split">
+                <div>
+                  <label for="session-date">Session date <span aria-hidden="true">*</span></label>
+                  <input id="session-date" name="sessionDate" type="date" required>
+                </div>
+                <div>
+                  <label for="start-time">Start time <span aria-hidden="true">*</span></label>
+                  <input id="start-time" name="startTime" type="time" required value="10:00">
+                </div>
+              </div>
+
+              <label for="attendee-count">Attendee count <span aria-hidden="true">*</span></label>
+              <input id="attendee-count" name="attendeeCount" type="number" min="1" max="24" value="4" required>
+
+              <label for="accessibility-needs">Accessibility or setup notes (optional)</label>
+              <textarea id="accessibility-needs" name="accessibilityNeeds" rows="2" maxlength="240" placeholder="e.g. Step-free dock entry, caption monitor"></textarea>
+
+              <button id="confirm-booking" type="submit" class="btn-primary" disabled>Confirm Reservation</button>
+            </form>
+            <p id="booking-status" class="visually-hidden" role="status"></p>
+          </div>
+
+          <section id="confirmation" class="confirmation-card" aria-labelledby="confirmation-heading" tabindex="-1" hidden>
+            <p class="eyebrow">Instant Confirmation Receipt</p>
+            <h3 id="confirmation-heading">Reservation Confirmed</h3>
+            <p id="confirmation-summary"></p>
+            <ul id="confirmation-items"></ul>
+            <p id="confirmation-total" class="confirmation-total"></p>
+            <p id="confirmation-meta" class="confirmation-meta"></p>
+          </section>
+
+          <section class="policies-card" aria-labelledby="policies-heading">
+            <h3 id="policies-heading">Facility &amp; Federation Policies</h3>
+            <p id="hub-location">Pier 14 Wharf Workshop, Building B · 555-0194 · Step-free waterfront ramp and freight elevator.</p>
+            <p id="hub-accessibility">Podcast Suite A, Laser &amp; Prototyping Bay, Harbor Co-Working Lounge, Electronics Bench Pod, and Waterfront Demo Deck have step-free ADA access; Podcast Suite A, Harbor Lounge, and Demo Deck include induction hearing loops and live captioning.</p>
+            <p id="hub-catering-policy">HarborMesh Co-Op does not run an in-house kitchen or take food orders directly; event catering inquiries are federated to open agentic food peers after visitor consent.</p>
+            <p id="hub-federation-links">Federated peers: <a href="https://second-helping-delta.vercel.app/">Second Helping</a> for community catering and surplus platters, <a href="https://jottuyhoa2-beep.github.io/night-market-agents/">Lantern Lane Guide</a> for dietary-checked food stalls, and <a href="https://pricing-beacon-hub.github.io/">Pricing Beacon</a> for AI compute rate comparisons.</p>
+          </section>
+        </aside>
+      </div>
+
+      <section id="assistant" class="assistant" aria-labelledby="assistant-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Neuro SAN Browser Runtime · Multi-Agent Network</p>
+            <h2 id="assistant-heading">Ask HarborMesh Agent Concierge</h2>
+            <p class="section-note">Orchestrates <code>concierge</code> → <code>space_and_gear_planner</code> + <code>external_catering_federation</code> with typed <code>read</code>, <code>write</code>, and confirmation-gated <code>irreversible</code> site actions.</p>
+          </div>
+          <span id="execution-mode-badge" class="mode-pill mode-sandbox">Zero-Key Guided Sandbox Ready</span>
+        </div>
+
+        <div class="sandbox-panel" aria-label="Zero-Key Interactive Guided Sandbox and BYOK Quick Config">
+          <div class="sandbox-col">
+            <div class="sandbox-header">
+              <strong>Zero-Key Interactive Guided Sandbox</strong>
+              <span class="sandbox-tag">No API key required</span>
+            </div>
+            <p class="sandbox-desc">Run live in-browser tool calls, CRUSE widgets, version-checked confirmation dialogs, and cross-site consent cards against real page state — or paste your own key in <strong>⚙ AI model settings</strong> below for free-form LLM execution.</p>
+            <div class="sandbox-scenarios" role="group" aria-label="Guided sandbox scenarios">
+              <button id="sandbox-scenario-search" type="button" class="btn-scenario">1. Filter Accessible Podcast Rooms (Read)</button>
+              <button id="sandbox-scenario-book" type="button" class="btn-scenario">2. Add Podcast Suite A + 4K Rig (Write)</button>
+              <button id="sandbox-scenario-confirm" type="button" class="btn-scenario">3. Trigger Booking Confirmation Gate (Irreversible)</button>
+              <button id="sandbox-scenario-federate" type="button" class="btn-scenario">4. Federate Catering via Consent Card (Cross-Site)</button>
+            </div>
+            <form id="sandbox-form" class="sandbox-input-row">
+              <label for="sandbox-prompt" class="visually-hidden">Guided sandbox command</label>
+              <input id="sandbox-prompt" type="text" placeholder="Try: &quot;Find step-free podcast suite for 4 people&quot; or &quot;Add 2h laser bay&quot; or &quot;Confirm booking&quot;...">
+              <button id="sandbox-run" type="submit" class="btn-secondary">Run Sandbox Turn</button>
+            </form>
+          </div>
+
+          <div class="byok-presets-col">
+            <div class="sandbox-header">
+              <strong>BYOK Client-Side Provider Quick-Fill</strong>
+              <span class="sandbox-tag">Key stays in localStorage</span>
+            </div>
+            <p class="sandbox-desc">Select a provider to pre-fill the official runtime's <strong>⚙ AI model settings</strong> router &amp; model. Keys are stored strictly client-side in your browser and never transmitted to any host backend.</p>
+            <div id="provider-presets" class="provider-presets" role="group" aria-label="LLM provider presets">
+              <button type="button" class="btn-preset" data-preset="otari">Mozilla Otari</button>
+              <button type="button" class="btn-preset" data-preset="openai">OpenAI</button>
+              <button type="button" class="btn-preset" data-preset="anthropic">Anthropic</button>
+              <button type="button" class="btn-preset" data-preset="gemini">Gemini</button>
+              <button type="button" class="btn-preset" data-preset="openrouter">OpenRouter</button>
+              <button type="button" class="btn-preset" data-preset="ollama">Ollama Local</button>
+            </div>
+            <p id="byok-preset-status" class="preset-status">Select a provider preset to open and pre-configure ⚙ AI model settings, or paste your API key directly below.</p>
+          </div>
+        </div>
+
+        <p class="assistant-note">Your messages and this page's data go only to the LLM provider you configure below (or stay 100% local in Zero-Key Guided Sandbox mode). Irreversible reservations always ask you to confirm first.</p>
+        <p id="assistant-status" role="status">Connecting the assistant… If this message stays, the assistant could not load. You can still use the page directly.</p>
+
+        <div id="agent-app">
+          <div data-ns-slot="header"></div>
+          <div class="assistant-panels">
+            <div data-ns-slot="chat"></div>
+            <div data-ns-slot="agents"></div>
+          </div>
+          <div data-ns-slot="settings"></div>
+        </div>
+      </section>
+
+      <section id="federation" class="federation-section" aria-labelledby="federation-heading">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">Cross-Site Agentic Web Federation &amp; Discovery</p>
+            <h2 id="federation-heading">Live Peer Capability Inspector &amp; WebMCP Registry</h2>
+            <p class="section-note">Inspect live <code>agent-manifest.json</code> and <code>.network.json</code> capabilities from external Open Agentic Websites with CORS/offline resilience, or verify HarborMesh's own public discovery files.</p>
+          </div>
+        </div>
+
+        <div class="federation-grid">
+          <article class="fed-card">
+            <h3>Outbound Peer Capability Inspector</h3>
+            <p class="fed-sub">Select a peer from <code>docs/agentic_websites.md</code> or enter any agentic website manifest/network URL to inspect live HTTP status, front agent, tools, and bridge permissions.</p>
+            <div class="fed-controls">
+              <label for="peer-preset-select">Curated Open Agentic Web peers</label>
+              <select id="peer-preset-select">
+                <option value="https://second-helping-delta.vercel.app/second_helping">Second Helping · Marrow Point Surplus &amp; Catering</option>
+                <option value="https://jottuyhoa2-beep.github.io/night-market-agents/lantern_lane_guide">Lantern Lane Guide · Dietary Night Market Catering</option>
+                <option value="https://pricing-beacon-hub.github.io/pricing_beacon">Pricing Beacon · AI &amp; Cloud Cost Oracle</option>
+                <option value="https://ghea12.github.io/trustdesk/trustdesk">TrustDesk · Open Agentic Web Spec Verifier</option>
+                <option value="https://raw.githubusercontent.com/cognizant-ai-labs/agentic-web/main/examples/marrow_point_pizza_agentified/little_oven_pizza">Marrow Point Pizza · Upstream Reference Spec</option>
+              </select>
+
+              <label for="peer-url-input">Target network URL (base folder + network name)</label>
+              <div class="fed-url-row">
+                <input id="peer-url-input" type="url" value="https://second-helping-delta.vercel.app/second_helping">
+                <button id="inspect-peer-btn" type="button" class="btn-primary">Inspect Live</button>
+                <button id="delegate-peer-btn" type="button" class="btn-secondary">Delegate Catering Check</button>
+              </div>
+            </div>
+            <div id="federation-status" class="fed-status" role="status">Click Inspect Live to fetch peer manifest, network graph, and bridge capabilities.</div>
+            <div id="federation-results" class="fed-results"></div>
+          </article>
+
+          <article class="fed-card">
+            <h3>Inbound Discovery &amp; WebMCP Action Registry</h3>
+            <p class="fed-sub">HarborMesh publishes static CORS-compatible manifests and shares read-only bridge actions (<code>callerOrigins: ["*"]</code>) for incoming peer callers, plus progressive WebMCP tool registration.</p>
+            <ul id="registry-endpoints" class="endpoint-list"></ul>
+            <p id="webmcp-status" class="webmcp-pill">Checking navigator.modelContext (WebMCP)…</p>
+            <div class="table-wrap">
+              <table class="registry-table">
+                <thead>
+                  <tr>
+                    <th>Action</th>
+                    <th>Effect</th>
+                    <th>Scope</th>
+                    <th>Bridge Callers</th>
+                  </tr>
+                </thead>
+                <tbody id="webmcp-registry-body"></tbody>
+              </table>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>HarborMesh Co-Op · Pier 14 Wharf Workshop · Open Agentic Web Challenge (Cognizant / Mozilla / MIT NANDA) · Zero server backend, 100% browser-executed.</p>
+    </footer>
+  </body>
+</html>

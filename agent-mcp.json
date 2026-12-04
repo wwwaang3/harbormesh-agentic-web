@@ -1,0 +1,7 @@
+{
+  "protocol": "nsdeploy-agent-mcp/v1",
+  "network": "harbormesh_coop",
+  "front_man": "concierge",
+  "available": false,
+  "reason": "This is a static bundle; peer sites interact via browser ActionBridge and published JSON manifests."
+}

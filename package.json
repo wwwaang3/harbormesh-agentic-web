@@ -1,0 +1,14 @@
+{
+  "name": "harbormesh-agentic-web",
+  "version": "1.0.0",
+  "description": "HarborMesh Co-Op: Open Agentic Web studio, makerspace & co-working hub built to Worldwide Agentic Web MVP Profile 0.3.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test \"tests/*.test.mjs\""
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "license": "MIT"
+}

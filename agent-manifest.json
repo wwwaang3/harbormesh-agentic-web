@@ -1,0 +1,84 @@
+{
+  "brand": "HarborMesh Co-Op Concierge",
+  "networks": [
+    {
+      "name": "harbormesh_coop",
+      "front_man": "concierge",
+      "hocon": "./harbormesh_coop.network.json",
+      "description": "Ask about HarborMesh studio spaces, capacity, accessibility, AV gear kits, reservations, or cross-site workshop catering.",
+      "tags": [
+        "agentified-website"
+      ],
+      "sample_queries": [
+        "Which spaces fit 4 people with Step-free ADA and Acoustic Isolation, and what AV gear kits are available?",
+        "Add 2 hours of Podcast Suite A and 1 4K Dual-Cam Studio Kit to my itinerary.",
+        "Confirm my reservation for tomorrow at 10:00 for 4 attendees under Maya Chen.",
+        "Can we arrange food or catering for a 12-person workshop at HarborMesh?",
+        "Can I apply a promo code or pay online with a credit card right now?"
+      ]
+    }
+  ],
+  "llm_router": {
+    "base_url": "https://api.otari.ai/api/v1",
+    "mock": false,
+    "byok_router": "https://api.otari.ai/api/v1"
+  },
+  "allowed_peers": [
+    "https://second-helping-delta.vercel.app",
+    "https://jottuyhoa2-beep.github.io",
+    "https://pricing-beacon-hub.github.io"
+  ],
+  "peer_policy": {
+    "mode": "closed",
+    "deny_origins": [],
+    "note": "Calls only the external Open Agentic Web peers in allowed_peers after visitor consent, plus local site actions."
+  },
+  "agent_mcp": {
+    "protocol": "nsdeploy-agent-mcp/v1",
+    "network": "harbormesh_coop",
+    "front_man": "concierge",
+    "available": false,
+    "reason": "This is a static bundle; peer sites interact via browser ActionBridge and published JSON manifests."
+  },
+  "theme": {
+    "primary": "#0F766E"
+  },
+  "linking": {
+    "protocol": "nsdeploy-link/v1",
+    "exports": [
+      {
+        "network": "harbormesh_coop",
+        "front_man": "concierge",
+        "aliases": [
+          "harbormesh_coop",
+          "concierge"
+        ],
+        "url": "harbormesh_coop"
+      }
+    ],
+    "imports": [],
+    "link_updates": {
+      "mode": "browser-local"
+    }
+  },
+  "deployment": {
+    "mode": "static",
+    "self_contained_runtime": true,
+    "browser_mock": false,
+    "direct_byok": true,
+    "direct_mcp_requires_cors": true,
+    "public_mcp_facade": false
+  },
+  "actions": {
+    "version": 1,
+    "module": "./site-actions.js",
+    "bridge": "./bridge/action-bridge.html",
+    "agentTools": [
+      "get_hub_state",
+      "check_space_availability",
+      "add_booking_item",
+      "set_booking_quantities",
+      "confirm_reservation"
+    ]
+  }
+}

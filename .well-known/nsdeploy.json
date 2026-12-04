@@ -1,0 +1,18 @@
+{
+  "protocol": "nsdeploy-link/v1",
+  "exports": [
+    {
+      "network": "harbormesh_coop",
+      "front_man": "concierge",
+      "aliases": [
+        "harbormesh_coop",
+        "concierge"
+      ],
+      "url": "harbormesh_coop"
+    }
+  ],
+  "imports": [],
+  "link_updates": {
+    "mode": "browser-local"
+  }
+}
